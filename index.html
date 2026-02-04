@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyse des délits</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .filter-container {
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .filter-section {
+      background: white;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    
+    .filter-section h4 {
+      margin-top: 0;
+      color: #333;
+    }
+    
+    .filter-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    label {
+      font-weight: bold;
+    }
+    
+    select, input {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    select {
+      min-width: 200px;
+    }
+    
+    input[type="text"] {
+      min-width: 250px;
+    }
+    
+    input[type="date"] {
+      min-width: 150px;
+    }
+    
+    button {
+      padding: 8px 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    button:hover {
+      background: #0056b3;
+    }
+    
+    button.reset {
+      background: #6c757d;
+    }
+    
+    button.reset:hover {
+      background: #545b62;
+    }
+    
+    #activeFilters {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 2px solid #ddd;
+    }
+    
+    .filter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin: 5px;
+      border: 1px solid #007bff;
+      font-size: 14px;
+    }
+    
+    .filter-tag.date-filter {
+      border-color: #28a745;
+      background: #e7f7ed;
+    }
+    
+    .remove-filter {
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .remove-filter:hover {
+      background: #c82333;
+    }
+    
+    .chart-container {
+      position: relative;
+      height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Analyse des délits - Bayeux et Lisieux (1851-1861)</h1>
+  
+  <div class="filter-container">
+    <h3>Filtres</h3>
+    
+    <!-- Filtres par champ -->
+    <div class="filter-section">
+      <h4>📋 Filtres par champ</h4>
+      <div class="filter-group">
+        <label for="filterSelect">Champ :</label>
+        <select id="filterSelect">
+          <option value="">-- Sélectionner un champ --</option>
+        </select>
+        
+        <label for="filterInput">Valeur :</label>
+        <input type="text" id="filterInput" placeholder="Ex: vol, 25, etc.">
+        
+        <button onclick="addFilter()">+ Ajouter</button>
+      </div>
+    </div>
+    
+    <button class="reset" onclick="resetAllFilters()">🔄 Réinitialiser tout</button>
+    
+    <div id="activeFilters">
+      <p style="color: #999;">Aucun filtre actif</p>
+    </div>
+  </div>
+  
+  <div class="chart-container">
+    <canvas id="myChart"></canvas>
+  </div>
+  
+  <script src="index.js"></script>
+</body>
+</html>
